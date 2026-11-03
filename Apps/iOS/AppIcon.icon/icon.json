@@ -1,0 +1,104 @@
+{
+  "fill-specializations" : [
+    {
+      "value" : {
+        "solid" : "srgb:0.07843,0.07451,0.07059,1.00000"
+      }
+    },
+    {
+      "appearance" : "dark",
+      "value" : {
+        "solid" : "srgb:0.07843,0.07451,0.07059,1.00000"
+      }
+    }
+  ],
+  "groups" : [
+    {
+      "layers" : [
+        {
+          "fill-specializations" : [
+            {
+              "value" : {
+                "solid" : "srgb:0.85098,0.46667,0.34118,1.00000"
+              }
+            },
+            {
+              "appearance" : "dark",
+              "value" : {
+                "solid" : "srgb:0.85098,0.46667,0.34118,1.00000"
+              }
+            },
+            {
+              "appearance" : "tinted",
+              "value" : {
+                "solid" : "gray:1.00000,1.00000"
+              }
+            }
+          ],
+          "image-name" : "Claude.svg",
+          "name" : "Claude"
+        }
+      ],
+      "name" : "Claude"
+    },
+    {
+      "layers" : [
+        {
+          "fill-specializations" : [
+            {
+              "value" : {
+                "solid" : "srgb:0.22745,0.52549,0.80000,1.00000"
+              }
+            },
+            {
+              "appearance" : "dark",
+              "value" : {
+                "solid" : "srgb:0.22745,0.52549,0.80000,1.00000"
+              }
+            },
+            {
+              "appearance" : "tinted",
+              "value" : {
+                "solid" : "gray:0.70000,1.00000"
+              }
+            }
+          ],
+          "image-name" : "Codex.svg",
+          "name" : "Codex"
+        }
+      ],
+      "name" : "Codex"
+    },
+    {
+      "layers" : [
+        {
+          "fill-specializations" : [
+            {
+              "value" : {
+                "solid" : "srgb:0.07843,0.69020,0.54118,1.00000"
+              }
+            },
+            {
+              "appearance" : "dark",
+              "value" : {
+                "solid" : "srgb:0.07843,0.69020,0.54118,1.00000"
+              }
+            },
+            {
+              "appearance" : "tinted",
+              "value" : {
+                "solid" : "gray:0.45000,1.00000"
+              }
+            }
+          ],
+          "image-name" : "Grok.svg",
+          "name" : "Grok"
+        }
+      ],
+      "name" : "Grok"
+    }
+  ],
+  "supported-platforms" : {
+    "squares" : "shared"
+  }
+}

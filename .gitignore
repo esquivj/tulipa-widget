@@ -1,0 +1,8 @@
+.build/
+.swiftpm/
+.DS_Store
+data/
+shots/
+decisions.tsv
+TokenWidget.xcodeproj/
+Config.local.xcconfig

@@ -1,0 +1,88 @@
+name: TokenWidget
+options:
+  bundleIdPrefix: app.tokenwidget
+  deploymentTarget:
+    iOS: "18.0"
+    macOS: "15.0"
+configFiles:
+  Debug: Config.xcconfig
+  Release: Config.xcconfig
+packages:
+  TokenWidgetKit:
+    path: .
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "0.1"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  TokenWidget:
+    type: application
+    platform: iOS
+    sources: [Apps/iOS, Apps/Fonts]
+    dependencies:
+      - package: TokenWidgetKit
+        product: RhythmKit
+      - package: TokenWidgetKit
+        product: TokenLedger
+      - target: RhythmWidget
+    info:
+      path: Apps/iOS/Info.plist
+      properties:
+        CFBundleDisplayName: Tulipa
+        UILaunchScreen: {}
+        UIAppFonts: [GeistSerif-Regular.ttf]
+        TokenWidgetFeedHost: $(TOKEN_WIDGET_FEED_HOST)
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.tokenwidget.ios
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+  RhythmWidget:
+    type: app-extension
+    platform: iOS
+    sources: [Apps/Widget, Apps/Fonts]
+    dependencies:
+      - package: TokenWidgetKit
+        product: RhythmKit
+      - package: TokenWidgetKit
+        product: TokenLedger
+    info:
+      path: Apps/Widget/Info.plist
+      properties:
+        CFBundleDisplayName: Tulipa
+        TokenWidgetFeedHost: $(TOKEN_WIDGET_FEED_HOST)
+        UIAppFonts: [GeistSerif-Regular.ttf]
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.tokenwidget.ios.rhythm
+  TulipaUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [Apps/iOSUITests]
+    dependencies:
+      - target: TokenWidget
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.tokenwidget.ios.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: TokenWidget
+  LedgerMac:
+    type: application
+    platform: macOS
+    sources: [Apps/Mac]
+    dependencies:
+      - package: TokenWidgetKit
+        product: LedgerCollector
+      - package: TokenWidgetKit
+        product: TokenLedger
+    info:
+      path: Apps/Mac/Info.plist
+      properties:
+        CFBundleDisplayName: Token Ledger
+        LSUIElement: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.tokenwidget.mac
+        ENABLE_HARDENED_RUNTIME: NO
