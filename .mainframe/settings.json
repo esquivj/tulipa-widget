@@ -1,0 +1,6 @@
+{
+  "setup": "xcodegen generate",
+  "run": {
+    "app": { "simulator": "ios" }
+  }
+}
